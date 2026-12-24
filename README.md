@@ -41,6 +41,20 @@
             padding: 0;
             box-sizing: border-box;
         }
+        #tooEarlyPage{
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: pointer;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         #thirdPage{
              background-color: green;
             font-family: Arial, sans-serif;
@@ -87,7 +101,6 @@
             padding: 0;
             box-sizing: border-box;
         }
-        /* Container putih untuk teks di resultPage */
         .result-box {
             background-color: white;
             border-radius: 20px;
@@ -118,16 +131,21 @@
         <div>
             <h4 class="outerFirstPage" style="color: lightgreen;">Press anywhere to get started!</h4>
         </div>
-    </div> <!-- Penutup #firstPage ditaruh di sini -->
+    </div> 
 
     <div id="secondPage" style="display: none;">
-        <h3 style="color: white;">Just wait, Untill it shows up</h3>
-    </div> <!-- Penutup #secondPage -->
+        <h3 style="color: white;">Just wait, it just takes a moment</h3>
+    </div>
+
+    <div class="tooSoonPage" id="tooEarlyPage" style="background-color: lightblue; display: none;"><h1 style="color: white;">
+        Too early!
+    </h1>
+    <h3 style="color: whitesmoke">Press anywhere to get restarted.</h3>
+    </div>
 
     <div id="thirdPage" style="display: none;">
         <h1 style="color: white;">CLICK NOW!</h1>
-    </div> <!-- Penutup #thirdPage -->
-
+    </div>
     <div id="resultPage" class="page" style="display: none;">
         <div class="result-box">
             <h3>Your reaction time is:</h3>
@@ -138,6 +156,7 @@
     <script>
             const firstPage = document.getElementById('firstPage')
             const secondPage = document.getElementById('secondPage')
+            const tooEarlyPage = document.getElementById('tooEarlyPage')
             const thirdPage = document.getElementById('thirdPage')
             const resultPage = document.getElementById('resultPage')
             const reactionTimeText = document.getElementById('reactionTimeText')
@@ -153,6 +172,14 @@
                 thirdPage.style.display = "flex"
                 startTime = performance.now()
             }, 4000);
+        });
+        secondPage.addEventListener('click', function () {
+            secondPage.style.display = "none";
+            tooEarlyPage.style.display = "flex";
+        });
+        tooEarlyPage.addEventListener('click', function () {
+            tooEarlyPage.style.display = "none";
+            firstPage.style.display = "flex"
         });
         thirdPage.addEventListener('click', function () {
           const endTime = performance.now()
@@ -170,7 +197,7 @@
           } else if (reactionTime > 250){
             littleNote.textContent = "Pretty fast"
           } else if (reactionTime > 200){
-            littleNote.textContent = "It's much faster than the previous one"
+            littleNote.textContent = "That was fast"
           } else if (reactionTime > 100) {
             littleNote.textContent = "Excellent"
           } else {
@@ -180,7 +207,7 @@
         resultPage.addEventListener('click', function (){
             resultPage.style.display = "none"
             firstPage.style.display = "flex"
-        })
+        });
     </script>
 </body>
 </html>
